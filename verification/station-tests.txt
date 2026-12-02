@@ -1,0 +1,24 @@
+********* Start testing of StationTests *********
+Config: Using QtTest library 6.12.0, Qt 6.12.0 (x86_64-little_endian-llp64 shared (dynamic) release build; by GCC 15.1.0), windows 11
+PASS   : StationTests::initTestCase()
+QINFO  : StationTests::filters() seeded RMSE raw / exponential / Kalman: 0.609671 0.189169 0.264737
+PASS   : StationTests::filters()
+PASS   : StationTests::fleetAndPublishing()
+QWARN  : StationTests::maps() QNetworkDiskCache::prepare() unable to open temporary file
+PASS   : StationTests::maps()
+QWARN  : StationTests::window() QNetworkDiskCache::prepareLayout: could not create or set permissions on C:/Users/akker/AppData/Local/Packages/openai.codex_2p2nqsd0c76g0/AC/#!sandbox.{70b84b13-e0ba-4727-9704-60fb46cc356b}/StationTests/cache/tiles/data9/
+QWARN  : StationTests::window() This plugin does not support propagateSizeHints()
+QWARN  : StationTests::window() This plugin does not support propagateSizeHints()
+QWARN  : StationTests::window() This plugin does not support propagateSizeHints()
+QWARN  : StationTests::window() This plugin does not support propagateSizeHints()
+QWARN  : StationTests::window() This plugin does not support propagateSizeHints()
+QWARN  : StationTests::window() This plugin does not support propagateSizeHints()
+QWARN  : StationTests::window() This plugin does not support propagateSizeHints()
+QWARN  : StationTests::window() This plugin does not support propagateSizeHints()
+QWARN  : StationTests::window() This plugin does not support propagateSizeHints()
+QWARN  : StationTests::window() This plugin does not support propagateSizeHints()
+QWARN  : StationTests::window() This plugin does not support propagateSizeHints()
+PASS   : StationTests::window()
+PASS   : StationTests::cleanupTestCase()
+Totals: 6 passed, 0 failed, 0 skipped, 0 blacklisted, 8027ms
+********* Finished testing of StationTests *********
