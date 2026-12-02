@@ -1,0 +1,13 @@
+<?xml version="1.0"?>
+<mavlink>
+  <include>common.xml</include>
+  <messages>
+    <message id="60000" name="LAB_SENSOR_SAMPLE">
+      <description>Synchronized reference and sensor values from the teaching simulator.</description>
+      <field type="float" name="raw_altitude" units="m">Noisy altitude.</field>
+      <field type="float" name="reference_altitude" units="m">Ground truth for evaluation only.</field>
+      <field type="float" name="gyro_rate" units="deg/s">Gyroscope roll rate.</field>
+      <field type="float" name="accel_angle" units="deg">Accelerometer roll estimate.</field>
+    </message>
+  </messages>
+</mavlink>

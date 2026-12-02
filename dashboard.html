@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="ru">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Телеметрия парка</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#edf2f7;color:#15293e;font:16px system-ui}
+main{width:min(920px,94%);margin:7vh auto}h1{font-size:clamp(28px,5vw,46px);margin:0 0 12px}
+p{margin:0 0 28px;color:#425870}section{overflow:auto;background:white;border-radius:12px;border:1px solid #d5e0e9}
+table{width:100%;border-collapse:collapse;white-space:nowrap}th,td{text-align:left;padding:13px 15px}
+th{background:#dce9f3;font-size:14px}td{border-top:1px solid #edf2f7;font-variant-numeric:tabular-nums}
+td:first-child{font-weight:700}tr[data-offline] td{color:#65717c}
+</style>
+<main>
+<h1>Телеметрия парка</h1>
+<p id="status" role="status">Подключение к наземной станции…</p>
+<section><table>
+<thead><tr><th>System ID</th><th>Широта</th><th>Долгота</th><th>Высота, м</th><th>Крен, °</th><th>Статус</th></tr></thead>
+<tbody id="fleet"></tbody>
+</table></section>
+</main>
+<script>
+const statusLabel = document.getElementById('status');
+const table = document.getElementById('fleet');
+const rows = new Map();
+function connect() {
+  const socket = new WebSocket('ws://127.0.0.1:__WS_PORT__');
+  socket.onopen = () => { statusLabel.textContent = 'Канал открыт · ожидание телеметрии'; };
+  socket.onclose = () => {
+    statusLabel.textContent = 'Канал закрыт · повтор подключения через 2 секунды';
+    setTimeout(connect, 2000);
+  };
+  socket.onmessage = ({data}) => {
+    const packet = JSON.parse(data);
+    let entry = rows.get(packet.sysid);
+    if (!entry) {
+      const row = table.insertRow();
+      for (let i = 0; i < 6; ++i) row.insertCell();
+      entry = {row, last: 0};
+      rows.set(packet.sysid, entry);
+    }
+    entry.last = Date.now();
+    entry.row.removeAttribute('data-offline');
+    const values = [packet.sysid, packet.lat.toFixed(7), packet.lon.toFixed(7),
+                    packet.alt.toFixed(2), packet.roll.toFixed(2), 'Online'];
+    values.forEach((value,i) => { entry.row.cells[i].textContent = value; });
+    statusLabel.textContent = 'Канал открыт · телеметрия поступает';
+  };
+}
+setInterval(() => {
+  for (const {row,last} of rows.values()) {
+    if (Date.now() - last > 3000) {
+      row.dataset.offline = '';
+      row.cells[5].textContent = 'Offline';
+    }
+  }
+}, 250);
+connect();
+</script>
+</html>
